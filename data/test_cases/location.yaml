@@ -1,0 +1,7 @@
+cases:
+  - input: "Company: DataWorks\nLocation: Austin, TX"
+    expected: {company: DataWorks, location: "Austin, TX"}
+  - input: "Company: Acme\nLocation: New York"
+    expected: {company: Acme, location: New York}
+  - input: "Senior Engineer using Spring Boot and AWS. Location: Seattle."
+    expected: {company: null, location: Seattle}

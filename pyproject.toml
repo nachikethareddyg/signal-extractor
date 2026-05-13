@@ -1,0 +1,27 @@
+[project]
+name = "signal-extractor"
+version = "0.1.0"
+description = "Cost-aware structured extraction for job postings."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn",
+    "pytest",
+    "httpx",
+    "openai",
+    "pydantic>=2",
+    "pyyaml",
+    "spacy>=3.7",
+    "streamlit",
+    "tiktoken",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

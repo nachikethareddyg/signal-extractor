@@ -1,0 +1,15 @@
+cases:
+  - input: |
+      Senior Machine Learning Engineer
+      Company: DataWorks
+      Location: New York
+      Remote role using Python, SQL, AWS, and Docker. Minimum 5 years.
+      Salary: $145,000-$185,000 USD
+    expected:
+      title: Senior Machine Learning Engineer
+      company: DataWorks
+      location: New York
+      remote_policy: remote
+      salary_min: 145000
+      salary_max: 185000
+      years_experience_min: 5

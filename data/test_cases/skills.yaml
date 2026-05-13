@@ -1,0 +1,9 @@
+cases:
+  - input: "Remote role requiring Python, SQL, AWS, Docker, and FastAPI."
+    expected:
+      remote_policy: remote
+      required_skills: [Python, SQL, AWS, Docker, FastAPI]
+  - input: "Hybrid data platform role with Java, Spark, Kubernetes. Preferred React."
+    expected:
+      remote_policy: hybrid
+      required_skills: [Java, Spark, Kubernetes, React]

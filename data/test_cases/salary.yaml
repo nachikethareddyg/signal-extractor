@@ -1,0 +1,11 @@
+cases:
+  - input: "Salary: $80,000-$120,000 USD"
+    expected: {salary_min: 80000, salary_max: 120000}
+  - input: "Compensation is $80K - $120K"
+    expected: {salary_min: 80000, salary_max: 120000}
+  - input: "Base pay between 95k and 130k"
+    expected: {salary_min: 95000, salary_max: 130000}
+  - input: "Range: 110000 to 145000 USD"
+    expected: {salary_min: 110000, salary_max: 145000}
+  - input: "Competitive salary and benefits."
+    expected: {salary_min: null, salary_max: null}

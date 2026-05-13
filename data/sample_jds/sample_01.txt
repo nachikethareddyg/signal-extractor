@@ -1,0 +1,7 @@
+Senior Machine Learning Engineer
+Company: DataWorks
+Location: New York, NY or Remote
+
+Build NLP products with Python, FastAPI, AWS, Docker, SQL, and Kubernetes.
+Remote-friendly role with quarterly team meetings. Minimum 5 years required.
+Compensation range: $145,000-$185,000 USD. Preferred: React and TypeScript.
