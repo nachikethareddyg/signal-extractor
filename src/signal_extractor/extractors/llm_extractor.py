@@ -36,11 +36,40 @@ class LLMExtraction:
         }
 
 
+_ENCODING_CACHE: Any = None
+_ENCODING_UNAVAILABLE = False
+
+
 def _count_tokens(text: str) -> int:
-    if tiktoken is None:
+    """Estimate token count.
+
+    Uses tiktoken when it is importable *and* its encoding file is reachable.
+    tiktoken downloads the encoding on first use, so offline environments,
+    sandboxes, and restricted CI would otherwise raise here. In those cases we
+    fall back to a cheap character-based estimate so extraction (and the
+    keyless heuristic path) keeps working.
+    """
+    global _ENCODING_CACHE, _ENCODING_UNAVAILABLE
+
+    def _estimate() -> int:
         return max(1, len(text) // 4)
-    encoding = tiktoken.encoding_for_model(MODEL)
-    return len(encoding.encode(text))
+
+    if tiktoken is None or _ENCODING_UNAVAILABLE:
+        return _estimate()
+
+    if _ENCODING_CACHE is None:
+        try:
+            _ENCODING_CACHE = tiktoken.encoding_for_model(MODEL)
+        except Exception:
+            # Network download blocked or model unknown; degrade gracefully.
+            _ENCODING_UNAVAILABLE = True
+            return _estimate()
+
+    try:
+        return len(_ENCODING_CACHE.encode(text))
+    except Exception:
+        _ENCODING_UNAVAILABLE = True
+        return _estimate()
 
 
 def _truncate_to_budget(text: str) -> str:
